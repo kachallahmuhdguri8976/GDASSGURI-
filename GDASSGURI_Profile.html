@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GDASSGURI – School Education Profile</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+  :root {
+    --green-dark: #0a3d2e;
+    --green-mid:  #1a6b4a;
+    --green-light:#2e9e6e;
+    --gold:       #c9a227;
+    --gold-light: #f0d080;
+    --cream:      #f7f3ec;
+    --ink:        #1a1a1a;
+    --muted:      #6b7280;
+    --white:      #ffffff;
+    --border:     #d1d5db;
+    --red:        #dc2626;
+    --blue:       #1d4ed8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--green-dark);
+    color: var(--white);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .school-crest {
+    width: 52px; height: 52px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600; font-size: 13px;
+    color: var(--green-dark);
+    flex-shrink: 0;
+    letter-spacing: -0.5px;
+  }
+  .header-text h1 {
+    font-size: 18px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .header-text p {
+    font-size: 11px; color: var(--gold-light); margin-top: 1px;
+    letter-spacing: 0.5px;
+  }
+  nav {
+    display: flex; gap: 0; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav button {
+    background: none; border: none; color: #a7c8b8;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 12px; font-weight: 600;
+    padding: 10px 18px; cursor: pointer;
+    white-space: nowrap; text-transform: uppercase;
+    letter-spacing: 0.8px; border-bottom: 3px solid transparent;
+    transition: all .2s;
+  }
+  nav button:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+  nav button.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ── MAIN ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 16px 60px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-size: 22px; font-weight: 700;
+    color: var(--green-dark);
+    border-left: 5px solid var(--gold);
+    padding-left: 14px;
+    margin-bottom: 24px;
+  }
+  .section-subtitle {
+    font-size: 13px; color: var(--muted);
+    margin-top: 4px; font-weight: 400;
+  }
+
+  /* ── CARDS ── */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 16px; margin-bottom: 28px; }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    border-top: 4px solid var(--green-mid);
+  }
+  .card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 6px; }
+  .card-value { font-size: 28px; font-weight: 700; color: var(--green-dark); font-family: 'IBM Plex Mono', monospace; }
+  .card-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* ── FORM PANELS ── */
+  .panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .panel h3 {
+    font-size: 15px; font-weight: 700;
+    color: var(--green-dark); margin-bottom: 18px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+  .form-group input, .form-group select, .form-group textarea {
+    border: 1px solid var(--border); border-radius: 5px;
+    padding: 9px 12px; font-size: 14px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    transition: border .15s;
+    width: 100%;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--green-mid);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(46,158,110,0.12);
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    padding: 9px 20px; border: none; border-radius: 5px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all .15s;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary { background: var(--green-mid); color: var(--white); }
+  .btn-primary:hover { background: var(--green-dark); }
+  .btn-danger { background: var(--red); color: var(--white); font-size: 12px; padding: 5px 12px; }
+  .btn-danger:hover { opacity: 0.85; }
+  .btn-gold { background: var(--gold); color: var(--green-dark); }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-outline { background: none; border: 1px solid var(--green-mid); color: var(--green-mid); }
+  .btn-outline:hover { background: var(--green-mid); color: var(--white); }
+
+  .actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+
+  /* ── TABLE ── */
+  .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); margin-top: 16px; }
+  table { width: 100%; border-collapse: collapse; background: var(--white); font-size: 13px; }
+  thead { background: var(--green-dark); color: var(--white); }
+  th { padding: 11px 14px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f0faf5; }
+  .badge {
+    display: inline-block; padding: 2px 9px; border-radius: 20px;
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .badge-green { background: #d1fae5; color: #065f46; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-gold { background: #fef3c7; color: #92400e; }
+
+  /* ── SEARCH BAR ── */
+  .search-bar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+  .search-bar input { flex: 1; min-width: 180px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 5px; font-size: 14px; background: var(--white); }
+  .search-bar input:focus { outline: none; border-color: var(--green-mid); }
+
+  /* ── EMPTY STATE ── */
+  .empty { text-align: center; padding: 48px 20px; color: var(--muted); }
+  .empty .empty-icon { font-size: 42px; margin-bottom: 12px; }
+  .empty p { font-size: 14px; }
+
+  /* ── DASHBOARD OVERVIEW ── */
+  .overview-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  @media(max-width:600px){ .overview-row { grid-template-columns: 1fr; } }
+  .info-block { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+  .info-block h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 14px; }
+  .info-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #f3f4f6; font-size: 13px; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row span:first-child { color: var(--muted); }
+  .info-row span:last-child { font-weight: 600; color: var(--ink); }
+
+  /* ── ATTENDANCE GRID ── */
+  .att-summary { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 20px; }
+  .att-box { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; }
+  .att-box .num { font-size: 30px; font-weight: 700; font-family: 'IBM Plex Mono',monospace; }
+  .att-box .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-top: 4px; }
+  .att-present { border-top: 4px solid #10b981; }
+  .att-absent  { border-top: 4px solid #ef4444; }
+  .att-late    { border-top: 4px solid #f59e0b; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 200;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 10px;
+    padding: 28px; max-width: 500px; width: 94%;
+    max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .modal h3 { font-size: 17px; margin-bottom: 18px; color: var(--green-dark); }
+  .modal .close-btn {
+    float: right; background: none; border: none;
+    font-size: 22px; cursor: pointer; color: var(--muted);
+    margin-top: -4px;
+  }
+
+  /* Tabs within sections */
+  .tab-row { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 24px; }
+  .tab-btn {
+    padding: 9px 20px; background: none; border: none;
+    font-family: 'IBM Plex Sans',sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent;
+    margin-bottom: -2px; transition: all .15s;
+  }
+  .tab-btn.active { color: var(--green-mid); border-bottom-color: var(--green-mid); }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* ── BACKUP BAR ── */
+  .backup-bar {
+    background: var(--green-dark);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 7px 24px;
+    display: flex; align-items: center; gap: 10px;
+    flex-wrap: wrap;
+  }
+  .backup-bar span {
+    font-size: 11px; color: #a7c8b8;
+    text-transform: uppercase; letter-spacing: 0.8px;
+    font-weight: 600; margin-right: 4px;
+  }
+  .btn-backup {
+    padding: 5px 14px; border: none; border-radius: 4px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: all .15s; letter-spacing: 0.3px;
+  }
+  .btn-download { background: var(--gold); color: var(--green-dark); }
+  .btn-download:hover { background: var(--gold-light); }
+  .btn-import { background: rgba(255,255,255,0.12); color: var(--white); border: 1px solid rgba(255,255,255,0.2); }
+  .btn-import:hover { background: rgba(255,255,255,0.22); }
+  .backup-status { font-size: 11px; color: #a7c8b8; margin-left: auto; }
+
+  /* Print */
+  @media print {
+    header nav { display: none; }
+    .btn, .actions, .search-bar button { display: none; }
+    .section { display: block !important; margin-bottom: 40px; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="school-crest">GDASS</div>
+    <div class="header-text">
+      <h1>GDASS Guri — School Education Profile</h1>
+      <p>Government Day Arabic & Secondary School, Guri LGA · Jigawa State</p>
+    </div>
+  </div>
+  <nav id="mainNav">
+    <button class="active" onclick="showSection('dashboard',this)">Dashboard</button>
+    <button onclick="showSection('school',this)">School Info</button>
+    <button onclick="showSection('enrollment',this)">Enrollment</button>
+    <button onclick="showSection('students',this)">Students</button>
+    <button onclick="showSection('staff',this)">Staff</button>
+    <button onclick="showSection('curriculum',this)">Curriculum</button>
+    <button onclick="showSection('results',this)">Results</button>
+    <button onclick="showSection('attendance',this)">Attendance</button>
+  </nav>
+  <div class="backup-bar">
+    <span>💾 Data Backup:</span>
+    <button class="btn-backup btn-download" onclick="downloadBackup()">⬇ Download Backup</button>
+    <button class="btn-backup btn-import" onclick="document.getElementById('importFile').click()">⬆ Import Backup</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)"/>
+    <span class="backup-status" id="backupStatus">All data saved in browser</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════ DASHBOARD ══════════ -->
+<div id="dashboard" class="section active">
+  <div class="section-title">Dashboard Overview <div class="section-subtitle">Quick summary of school data</div></div>
+
+  <div class="cards" id="dashCards">
+    <div class="card"><div class="card-label">Total Students</div><div class="card-value" id="dc-students">0</div><div class="card-sub">Enrolled</div></div>
+    <div class="card"><div class="card-label">Teaching Staff</div><div class="card-value" id="dc-staff">0</div><div class="card-sub">Active</div></div>
+    <div class="card" style="border-top-color:var(--gold)"><div class="card-label">Subjects Offered</div><div class="card-value" id="dc-subjects">0</div><div class="card-sub">This Session</div></div>
+    <div class="card" style="border-top-color:#3b82f6"><div class="card-label">Results Recorded</div><div class="card-value" id="dc-results">0</div><div class="card-sub">Exam entries</div></div>
+  </div>
+
+  <div class="overview-row">
+    <div class="info-block">
+      <h4>School at a Glance</h4>
+      <div class="info-row"><span>School Name</span><span id="glance-name">—</span></div>
+      <div class="info-row"><span>LGA</span><span id="glance-lga">—</span></div>
+      <div class="info-row"><span>State</span><span id="glance-state">—</span></div>
+      <div class="info-row"><span>Principal</span><span id="glance-principal">—</span></div>
+      <div class="info-row"><span>Session</span><span id="glance-session">—</span></div>
+      <div class="info-row"><span>Phone</span><span id="glance-phone">—</span></div>
+    </div>
+    <div class="info-block">
+      <h4>Latest Enrollment</h4>
+      <div id="enrollmentSummary" class="empty"><div class="empty-icon">📋</div><p>No enrollment records yet.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SCHOOL INFO ══════════ -->
+<div id="school" class="section">
+  <div class="section-title">School Information <div class="section-subtitle">Core administration details</div></div>
+  <div class="panel">
+    <h3>Basic Details</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>School Name</label><input id="si-name" type="text" placeholder="e.g. GDASS Guri" value="Government Day Arabic Secondary School Guri"/></div>
+      <div class="form-group"><label>EMIS Code</label><input id="si-emis" type="text" placeholder="School EMIS code"/></div>
+      <div class="form-group"><label>LGA</label><input id="si-lga" type="text" value="Guri"/></div>
+      <div class="form-group"><label>State</label><input id="si-state" type="text" value="Jigawa State"/></div>
+      <div class="form-group"><label>Zone / District</label><input id="si-zone" type="text" placeholder="e.g. Guri Zone"/></div>
+      <div class="form-group"><label>School Category</label>
+        <select id="si-category">
+          <option value="Arabic Secondary">Arabic Secondary</option>
+          <option value="Junior Secondary">Junior Secondary</option>
+          <option value="Senior Secondary">Senior Secondary</option>
+          <option value="Combined">Combined (Junior + Senior)</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Year Established</label><input id="si-year" type="number" placeholder="e.g. 1985"/></div>
+      <div class="form-group"><label>Academic Session</label><input id="si-session" type="text" placeholder="e.g. 2024/2025"/></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Contact & Administration</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Principal's Name</label><input id="si-principal" type="text" placeholder="Full name"/></div>
+      <div class="form-group"><label>Vice Principal (Admin)</label><input id="si-vpa" type="text" placeholder="Full name"/></div>
+      <div class="form-group"><label>Vice Principal (Academics)</label><input id="si-vpac" type="text" placeholder="Full name"/></div>
+      <div class="form-group"><label>Phone Number</label><input id="si-phone" type="tel" placeholder="e.g. 08012345678"/></div>
+      <div class="form-group"><label>Email Address</label><input id="si-email" type="email" placeholder="school@example.com"/></div>
+      <div class="form-group"><label>Postal Address</label><textarea id="si-address" placeholder="Full postal address..."></textarea></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Facilities</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Number of Classrooms</label><input id="si-classrooms" type="number" placeholder="0"/></div>
+      <div class="form-group"><label>Library</label><select id="si-library"><option>Yes</option><option>No</option><option>Under Construction</option></select></div>
+      <div class="form-group"><label>Science Laboratory</label><select id="si-lab"><option>Yes</option><option>No</option><option>Under Construction</option></select></div>
+      <div class="form-group"><label>Computer Lab</label><select id="si-complab"><option>Yes</option><option>No</option><option>Under Construction</option></select></div>
+      <div class="form-group"><label>Mosque / Prayer Hall</label><select id="si-mosque"><option>Yes</option><option>No</option><option>Under Construction</option></select></div>
+      <div class="form-group"><label>Toilet Blocks (Boys)</label><input id="si-toilets-b" type="number" placeholder="0"/></div>
+      <div class="form-group"><label>Toilet Blocks (Girls)</label><input id="si-toilets-g" type="number" placeholder="0"/></div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary" onclick="saveSchoolInfo()">💾 Save School Information</button>
+    <button class="btn btn-outline" onclick="window.print()">🖨 Print</button>
+  </div>
+</div>
+
+<!-- ══════════ ENROLLMENT ══════════ -->
+<div id="enrollment" class="section">
+  <div class="section-title">Student Enrollment <div class="section-subtitle">Class-by-class enrollment records per session</div></div>
+
+  <div class="panel">
+    <h3>Add / Update Enrollment Record</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Session</label><input id="en-session" type="text" placeholder="e.g. 2024/2025"/></div>
+      <div class="form-group"><label>Term</label>
+        <select id="en-term"><option>1st Term</option><option>2nd Term</option><option>3rd Term</option></select>
+      </div>
+      <div class="form-group"><label>Class</label>
+        <select id="en-class">
+          <option>JSS 1</option><option>JSS 2</option><option>JSS 3</option>
+          <option>SSS 1</option><option>SSS 2</option><option>SSS 3</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Stream / Arm</label><input id="en-arm" type="text" placeholder="e.g. A, B, Arabic"/></div>
+      <div class="form-group"><label>Male Students</label><input id="en-male" type="number" placeholder="0" min="0"/></div>
+      <div class="form-group"><label>Female Students</label><input id="en-female" type="number" placeholder="0" min="0"/></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="addEnrollment()">➕ Add Enrollment Record</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Enrollment Records</h3>
+    <div class="search-bar">
+      <input type="text" id="enSearch" placeholder="Filter by class or session…" oninput="filterTable('enrollTable','enSearch')"/>
+    </div>
+    <div class="table-wrap">
+      <table id="enrollTable">
+        <thead><tr><th>#</th><th>Session</th><th>Term</th><th>Class</th><th>Arm</th><th>Male</th><th>Female</th><th>Total</th><th>Action</th></tr></thead>
+        <tbody id="enrollBody"><tr><td colspan="9"><div class="empty"><div class="empty-icon">📋</div><p>No enrollment records yet. Add one above.</p></div></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ STUDENTS ══════════ -->
+<div id="students" class="section">
+  <div class="section-title">Student Records <div class="section-subtitle">Individual student registration</div></div>
+  <div class="panel">
+    <h3>Register Student</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Surname</label><input id="st-surname" type="text" placeholder="Surname"/></div>
+      <div class="form-group"><label>Other Names</label><input id="st-other" type="text" placeholder="First & Middle name"/></div>
+      <div class="form-group"><label>Admission Number</label><input id="st-admno" type="text" placeholder="e.g. GDASS/2024/001"/></div>
+      <div class="form-group"><label>Date of Birth</label><input id="st-dob" type="date"/></div>
+      <div class="form-group"><label>Gender</label><select id="st-gender"><option>Male</option><option>Female</option></select></div>
+      <div class="form-group"><label>Religion</label><select id="st-religion"><option>Islam</option><option>Christianity</option><option>Other</option></select></div>
+      <div class="form-group"><label>Class</label>
+        <select id="st-class">
+          <option>JSS 1</option><option>JSS 2</option><option>JSS 3</option>
+          <option>SSS 1</option><option>SSS 2</option><option>SSS 3</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Arm / Stream</label><input id="st-arm" type="text" placeholder="e.g. A, Arabic"/></div>
+      <div class="form-group"><label>Admission Date</label><input id="st-admdate" type="date"/></div>
+      <div class="form-group"><label>State of Origin</label><input id="st-state" type="text" placeholder="e.g. Jigawa"/></div>
+      <div class="form-group"><label>LGA of Origin</label><input id="st-lga" type="text" placeholder="e.g. Guri"/></div>
+      <div class="form-group"><label>Parent / Guardian Name</label><input id="st-parent" type="text" placeholder="Full name"/></div>
+      <div class="form-group"><label>Parent Phone</label><input id="st-phone" type="tel" placeholder="08012345678"/></div>
+      <div class="form-group"><label>Status</label><select id="st-status"><option>Active</option><option>Graduated</option><option>Withdrawn</option><option>Suspended</option></select></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="addStudent()">➕ Register Student</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Student Register</h3>
+    <div class="search-bar">
+      <input type="text" id="stSearch" placeholder="Search by name or admission number…" oninput="filterTable('studentTable','stSearch')"/>
+      <select onchange="filterBySelect('studentTable',2,this.value)" style="padding:9px 12px;border:1px solid var(--border);border-radius:5px;font-size:13px;">
+        <option value="">All Classes</option>
+        <option>JSS 1</option><option>JSS 2</option><option>JSS 3</option>
+        <option>SSS 1</option><option>SSS 2</option><option>SSS 3</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table id="studentTable">
+        <thead><tr><th>#</th><th>Adm. No.</th><th>Class</th><th>Full Name</th><th>Gender</th><th>Parent Phone</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="studentBody"><tr><td colspan="8"><div class="empty"><div class="empty-icon">🎒</div><p>No students registered yet.</p></div></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ STAFF ══════════ -->
+<div id="staff" class="section">
+  <div class="section-title">Staff Records <div class="section-subtitle">Teaching and non-teaching staff</div></div>
+  <div class="panel">
+    <h3>Add Staff Member</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Surname</label><input id="sf-surname" type="text" placeholder="Surname"/></div>
+      <div class="form-group"><label>Other Names</label><input id="sf-other" type="text" placeholder="First & Middle name"/></div>
+      <div class="form-group"><label>Staff ID / File No.</label><input id="sf-id" type="text" placeholder="e.g. JIG/EDU/2010/001"/></div>
+      <div class="form-group"><label>Gender</label><select id="sf-gender"><option>Male</option><option>Female</option></select></div>
+      <div class="form-group"><label>Designation</label>
+        <select id="sf-designation">
+          <option>Principal</option><option>Vice Principal (Admin)</option><option>Vice Principal (Academic)</option>
+          <option>Senior Teacher</option><option>Teacher</option><option>Arabic Teacher</option>
+          <option>Bursar</option><option>Clerk</option><option>Lab Technician</option>
+          <option>Library Officer</option><option>Security</option><option>Cleaner</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Subject(s) Taught</label><input id="sf-subject" type="text" placeholder="e.g. Mathematics, Physics"/></div>
+      <div class="form-group"><label>Qualification</label><input id="sf-qual" type="text" placeholder="e.g. B.Ed Mathematics"/></div>
+      <div class="form-group"><label>Date of First Appointment</label><input id="sf-appt" type="date"/></div>
+      <div class="form-group"><label>Grade Level / Step</label><input id="sf-grade" type="text" placeholder="e.g. GL 09/02"/></div>
+      <div class="form-group"><label>Phone</label><input id="sf-phone" type="tel" placeholder="08012345678"/></div>
+      <div class="form-group"><label>Status</label><select id="sf-status"><option>Active</option><option>On Transfer</option><option>Retired</option><option>On Leave</option></select></div>
+    </div>
+    <div class="actions"><button class="btn btn-primary" onclick="addStaff()">➕ Add Staff</button></div>
+  </div>
+  <div class="panel">
+    <h3>Staff Register</h3>
+    <div class="search-bar">
+      <input type="text" id="sfSearch" placeholder="Search by name or designation…" oninput="filterTable('staffTable','sfSearch')"/>
+    </div>
+    <div class="table-wrap">
+      <table id="staffTable">
+        <thead><tr><th>#</th><th>Staff ID</th><th>Full Name</th><th>Designation</th><th>Subject</th><th>Qualification</th><th>Grade</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="staffBody"><tr><td colspan="9"><div class="empty"><div class="empty-icon">👩‍🏫</div><p>No staff records yet.</p></div></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CURRICULUM ══════════ -->
+<div id="curriculum" class="section">
+  <div class="section-title">Curriculum & Subjects <div class="section-subtitle">Subjects offered per class and level</div></div>
+  <div class="panel">
+    <h3>Add Subject</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Subject Name</label><input id="cu-name" type="text" placeholder="e.g. Mathematics"/></div>
+      <div class="form-group"><label>Subject Code</label><input id="cu-code" type="text" placeholder="e.g. MTH"/></div>
+      <div class="form-group"><label>Class Level</label>
+        <select id="cu-level">
+          <option>JSS 1–3 (Junior)</option><option>SSS 1–3 (Senior)</option>
+          <option>All Classes</option><option>JSS 1</option><option>JSS 2</option><option>JSS 3</option>
+          <option>SSS 1</option><option>SSS 2</option><option>SSS 3</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Category</label>
+        <select id="cu-category">
+          <option>Core / Compulsory</option><option>Elective</option><option>Arabic / Islamic</option><option>Vocational</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Assigned Teacher</label><input id="cu-teacher" type="text" placeholder="Teacher's name"/></div>
+      <div class="form-group"><label>Weekly Periods</label><input id="cu-periods" type="number" placeholder="e.g. 5" min="1"/></div>
+    </div>
+    <div class="actions"><button class="btn btn-primary" onclick="addSubject()">➕ Add Subject</button></div>
+  </div>
+  <div class="panel">
+    <h3>Subject Register</h3>
+    <div class="table-wrap">
+      <table id="curriculumTable">
+        <thead><tr><th>#</th><th>Code</th><th>Subject</th><th>Class Level</th><th>Category</th><th>Teacher</th><th>Periods/Wk</th><th>Action</th></tr></thead>
+        <tbody id="curriculumBody"><tr><td colspan="8"><div class="empty"><div class="empty-icon">📚</div><p>No subjects added yet.</p></div></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ RESULTS ══════════ -->
+<div id="results" class="section">
+  <div class="section-title">Examination Results <div class="section-subtitle">Record and view student scores</div></div>
+  <div class="panel">
+    <h3>Enter Result</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Student Adm. No.</label><input id="re-admno" type="text" placeholder="e.g. GDASS/2024/001"/></div>
+      <div class="form-group"><label>Student Name</label><input id="re-name" type="text" placeholder="Full name"/></div>
+      <div class="form-group"><label>Class</label>
+        <select id="re-class">
+          <option>JSS 1</option><option>JSS 2</option><option>JSS 3</option>
+          <option>SSS 1</option><option>SSS 2</option><option>SSS 3</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Subject</label><input id="re-subject" type="text" placeholder="e.g. Mathematics"/></div>
+      <div class="form-group"><label>Session</label><input id="re-session" type="text" placeholder="e.g. 2024/2025"/></div>
+      <div class="form-group"><label>Term</label>
+        <select id="re-term"><option>1st Term</option><option>2nd Term</option><option>3rd Term</option></select>
+      </div>
+      <div class="form-group"><label>CA Score (40)</label><input id="re-ca" type="number" min="0" max="40" placeholder="0–40"/></div>
+      <div class="form-group"><label>Exam Score (60)</label><input id="re-exam" type="number" min="0" max="60" placeholder="0–60"/></div>
+    </div>
+    <div class="actions"><button class="btn btn-primary" onclick="addResult()">➕ Save Result</button></div>
+  </div>
+  <div class="panel">
+    <h3>Results Register</h3>
+    <div class="search-bar">
+      <input type="text" id="reSearch" placeholder="Search by name, subject, or class…" oninput="filterTable('resultTable','reSearch')"/>
+    </div>
+    <div class="table-wrap">
+      <table id="resultTable">
+        <thead><tr><th>#</th><th>Adm. No.</th><th>Name</th><th>Class</th><th>Subject</th><th>Session</th><th>Term</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th><th>Action</th></tr></thead>
+        <tbody id="resultBody"><tr><td colspan="12"><div class="empty"><div class="empty-icon">📝</div><p>No results recorded yet.</p></div></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ATTENDANCE ══════════ -->
+<div id="attendance" class="section">
+  <div class="section-title">Attendance Records <div class="section-subtitle">Daily class attendance</div></div>
+  <div class="panel">
+    <h3>Record Attendance</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Date</label><input id="at-date" type="date"/></div>
+      <div class="form-group"><label>Class</label>
+        <select id="at-class">
+          <option>JSS 1</option><option>JSS 2</option><option>JSS 3</option>
+          <option>SSS 1</option><option>SSS 2</option><option>SSS 3</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Arm / Stream</label><input id="at-arm" type="text" placeholder="e.g. A, Arabic"/></div>
+      <div class="form-group"><label>Total on Roll</label><input id="at-roll" type="number" placeholder="0" min="0"/></div>
+      <div class="form-group"><label>Present</label><input id="at-present" type="number" placeholder="0" min="0"/></div>
+      <div class="form-group"><label>Absent</label><input id="at-absent" type="number" placeholder="0" min="0"/></div>
+      <div class="form-group"><label>Late Arrivals</label><input id="at-late" type="number" placeholder="0" min="0"/></div>
+      <div class="form-group"><label>Remark</label><input id="at-remark" type="text" placeholder="Optional note…"/></div>
+    </div>
+    <div class="actions"><button class="btn btn-primary" onclick="addAttendance()">➕ Save Attendance</button></div>
+  </div>
+  <div class="panel">
+    <h3>Attendance Log</h3>
+    <div class="search-bar">
+      <input type="text" id="atSearch" placeholder="Filter by class or date…" oninput="filterTable('attendTable','atSearch')"/>
+    </div>
+    <div class="table-wrap">
+      <table id="attendTable">
+        <thead><tr><th>#</th><th>Date</th><th>Class</th><th>Arm</th><th>On Roll</th><th>Present</th><th>Absent</th><th>Late</th><th>% Present</th><th>Remark</th><th>Action</th></tr></thead>
+        <tbody id="attendBody"><tr><td colspan="11"><div class="empty"><div class="empty-icon">🗓</div><p>No attendance records yet.</p></div></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ── State ──────────────────────────────────────────────
+const DB = {
+  school: {},
+  students: [],
+  staff: [],
+  enrollment: [],
+  curriculum: [],
+  results: [],
+  attendance: []
+};
+
+// load from localStorage if available
+try {
+  const saved = localStorage.getItem('gdassguri');
+  if (saved) Object.assign(DB, JSON.parse(saved));
+} catch(e) {}
+
+function save() {
+  try { localStorage.setItem('gdassguri', JSON.stringify(DB)); } catch(e) {}
+  updateDashboard();
+}
+
+// ── Navigation ─────────────────────────────────────────
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── Grade Helper ───────────────────────────────────────
+function getGrade(score) {
+  if (score >= 75) return {g:'A1', badge:'badge-green'};
+  if (score >= 70) return {g:'B2', badge:'badge-green'};
+  if (score >= 65) return {g:'B3', badge:'badge-green'};
+  if (score >= 60) return {g:'C4', badge:'badge-blue'};
+  if (score >= 55) return {g:'C5', badge:'badge-blue'};
+  if (score >= 50) return {g:'C6', badge:'badge-blue'};
+  if (score >= 45) return {g:'D7', badge:'badge-gold'};
+  if (score >= 40) return {g:'E8', badge:'badge-gold'};
+  return {g:'F9', badge:'badge-red'};
+}
+
+// ── Filter ─────────────────────────────────────────────
+function filterTable(tableId, inputId) {
+  const q = document.getElementById(inputId).value.toLowerCase();
+  const rows = document.querySelectorAll('#'+tableId+' tbody tr');
+  rows.forEach(r => {
+    r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+function filterBySelect(tableId, colIdx, val) {
+  const rows = document.querySelectorAll('#'+tableId+' tbody tr');
+  rows.forEach(r => {
+    const cells = r.querySelectorAll('td');
+    if (!val || (cells[colIdx] && cells[colIdx].textContent.trim() === val)) {
+      r.style.display = '';
+    } else {
+      r.style.display = 'none';
+    }
+  });
+}
+
+// ── Delete helper ──────────────────────────────────────
+function del(arr, idx, renderFn) {
+  if (!confirm('Delete this record?')) return;
+  arr.splice(idx, 1);
+  save();
+  renderFn();
+}
+
+// ── SCHOOL INFO ────────────────────────────────────────
+function saveSchoolInfo() {
+  DB.school = {
+    name: v('si-name'), emis: v('si-emis'), lga: v('si-lga'), state: v('si-state'),
+    zone: v('si-zone'), category: v('si-category'), year: v('si-year'), session: v('si-session'),
+    principal: v('si-principal'), vpa: v('si-vpa'), vpac: v('si-vpac'),
+    phone: v('si-phone'), email: v('si-email'), address: v('si-address'),
+    classrooms: v('si-classrooms'), library: v('si-library'), lab: v('si-lab'),
+    complab: v('si-complab'), mosque: v('si-mosque'),
+    toilets_b: v('si-toilets-b'), toilets_g: v('si-toilets-g')
+  };
+  save();
+  alert('✅ School information saved successfully.');
+}
+
+function loadSchoolInfo() {
+  const s = DB.school;
+  if (!s.name) return;
+  ['name','emis','lga','state','zone','category','year','session','principal','vpa','vpac',
+   'phone','email','address','classrooms','library','lab','complab','mosque','toilets-b','toilets-g'].forEach(k => {
+    const el = document.getElementById('si-'+k);
+    if (el && s[k.replace('-','_')]) el.value = s[k.replace('-','_')];
+  });
+}
+
+// ── ENROLLMENT ─────────────────────────────────────────
+function addEnrollment() {
+  const male = parseInt(v('en-male'))||0, female = parseInt(v('en-female'))||0;
+  DB.enrollment.push({ session:v('en-session'), term:v('en-term'), cls:v('en-class'), arm:v('en-arm'), male, female });
+  clearInputs(['en-male','en-female','en-arm']);
+  save(); renderEnrollment();
+}
+function renderEnrollment() {
+  const body = document.getElementById('enrollBody');
+  if (!DB.enrollment.length) { body.innerHTML = '<tr><td colspan="9"><div class="empty"><div class="empty-icon">📋</div><p>No enrollment records yet.</p></div></td></tr>'; return; }
+  body.innerHTML = DB.enrollment.map((e,i) => `
+    <tr>
+      <td>${i+1}</td><td>${e.session||'—'}</td><td>${e.term||'—'}</td>
+      <td><strong>${e.cls}</strong></td><td>${e.arm||'—'}</td>
+      <td>${e.male}</td><td>${e.female}</td>
+      <td><strong>${e.male+e.female}</strong></td>
+      <td><button class="btn btn-danger" onclick="del(DB.enrollment,${i},renderEnrollment)">✕</button></td>
+    </tr>`).join('');
+}
+
+// ── STUDENTS ───────────────────────────────────────────
+function addStudent() {
+  DB.students.push({
+    surname:v('st-surname'), other:v('st-other'), admno:v('st-admno'),
+    dob:v('st-dob'), gender:v('st-gender'), religion:v('st-religion'),
+    cls:v('st-class'), arm:v('st-arm'), admdate:v('st-admdate'),
+    state:v('st-state'), lga:v('st-lga'), parent:v('st-parent'),
+    phone:v('st-phone'), status:v('st-status')
+  });
+  clearInputs(['st-surname','st-other','st-admno','st-dob','st-admdate','st-state','st-lga','st-parent','st-phone']);
+  save(); renderStudents();
+}
+function renderStudents() {
+  const body = document.getElementById('studentBody');
+  if (!DB.students.length) { body.innerHTML = '<tr><td colspan="8"><div class="empty"><div class="empty-icon">🎒</div><p>No students registered yet.</p></div></td></tr>'; return; }
+  body.innerHTML = DB.students.map((s,i) => `
+    <tr>
+      <td>${i+1}</td><td><code>${s.admno||'—'}</code></td>
+      <td><strong>${s.cls}</strong> ${s.arm?'('+s.arm+')':''}</td>
+      <td>${s.surname} ${s.other}</td>
+      <td>${s.gender}</td><td>${s.phone||'—'}</td>
+      <td><span class="badge ${s.status==='Active'?'badge-green':s.status==='Graduated'?'badge-blue':'badge-red'}">${s.status}</span></td>
+      <td><button class="btn btn-danger" onclick="del(DB.students,${i},renderStudents)">✕</button></td>
+    </tr>`).join('');
+}
+
+// ── STAFF ──────────────────────────────────────────────
+function addStaff() {
+  DB.staff.push({
+    surname:v('sf-surname'), other:v('sf-other'), id:v('sf-id'),
+    gender:v('sf-gender'), designation:v('sf-designation'), subject:v('sf-subject'),
+    qual:v('sf-qual'), appt:v('sf-appt'), grade:v('sf-grade'),
+    phone:v('sf-phone'), status:v('sf-status')
+  });
+  clearInputs(['sf-surname','sf-other','sf-id','sf-subject','sf-qual','sf-appt','sf-grade','sf-phone']);
+  save(); renderStaff();
+}
+function renderStaff() {
+  const body = document.getElementById('staffBody');
+  if (!DB.staff.length) { body.innerHTML = '<tr><td colspan="9"><div class="empty"><div class="empty-icon">👩‍🏫</div><p>No staff records yet.</p></div></td></tr>'; return; }
+  body.innerHTML = DB.staff.map((s,i) => `
+    <tr>
+      <td>${i+1}</td><td><code>${s.id||'—'}</code></td>
+      <td>${s.surname} ${s.other}</td>
+      <td>${s.designation}</td><td>${s.subject||'—'}</td>
+      <td>${s.qual||'—'}</td><td>${s.grade||'—'}</td>
+      <td><span class="badge ${s.status==='Active'?'badge-green':s.status==='Retired'?'badge-gold':'badge-blue'}">${s.status}</span></td>
+      <td><button class="btn btn-danger" onclick="del(DB.staff,${i},renderStaff)">✕</button></td>
+    </tr>`).join('');
+}
+
+// ── CURRICULUM ─────────────────────────────────────────
+function addSubject() {
+  DB.curriculum.push({ name:v('cu-name'), code:v('cu-code'), level:v('cu-level'), category:v('cu-category'), teacher:v('cu-teacher'), periods:v('cu-periods') });
+  clearInputs(['cu-name','cu-code','cu-teacher','cu-periods']);
+  save(); renderCurriculum();
+}
+function renderCurriculum() {
+  const body = document.getElementById('curriculumBody');
+  if (!DB.curriculum.length) { body.innerHTML = '<tr><td colspan="8"><div class="empty"><div class="empty-icon">📚</div><p>No subjects added yet.</p></div></td></tr>'; return; }
+  body.innerHTML = DB.curriculum.map((c,i) => `
+    <tr>
+      <td>${i+1}</td><td><strong>${c.code||'—'}</strong></td><td>${c.name}</td>
+      <td>${c.level}</td>
+      <td><span class="badge ${c.category.includes('Arabic')?'badge-gold':c.category.includes('Core')?'badge-green':'badge-blue'}">${c.category}</span></td>
+      <td>${c.teacher||'—'}</td><td>${c.periods||'—'}</td>
+      <td><button class="btn btn-danger" onclick="del(DB.curriculum,${i},renderCurriculum)">✕</button></td>
+    </tr>`).join('');
+}
+
+// ── RESULTS ────────────────────────────────────────────
+function addResult() {
+  const ca = parseInt(v('re-ca'))||0, exam = parseInt(v('re-exam'))||0;
+  DB.results.push({ admno:v('re-admno'), name:v('re-name'), cls:v('re-class'), subject:v('re-subject'), session:v('re-session'), term:v('re-term'), ca, exam });
+  clearInputs(['re-admno','re-name','re-subject','re-session','re-ca','re-exam']);
+  save(); renderResults();
+}
+function renderResults() {
+  const body = document.getElementById('resultBody');
+  if (!DB.results.length) { body.innerHTML = '<tr><td colspan="12"><div class="empty"><div class="empty-icon">📝</div><p>No results recorded yet.</p></div></td></tr>'; return; }
+  body.innerHTML = DB.results.map((r,i) => {
+    const total = r.ca + r.exam;
+    const {g, badge} = getGrade(total);
+    return `<tr>
+      <td>${i+1}</td><td><code>${r.admno||'—'}</code></td><td>${r.name}</td>
+      <td><strong>${r.cls}</strong></td><td>${r.subject}</td>
+      <td>${r.session||'—'}</td><td>${r.term}</td>
+      <td>${r.ca}</td><td>${r.exam}</td>
+      <td><strong>${total}</strong></td>
+      <td><span class="badge ${badge}">${g}</span></td>
+      <td><button class="btn btn-danger" onclick="del(DB.results,${i},renderResults)">✕</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// ── ATTENDANCE ─────────────────────────────────────────
+function addAttendance() {
+  const roll = parseInt(v('at-roll'))||0, present = parseInt(v('at-present'))||0;
+  const absent = parseInt(v('at-absent'))||0, late = parseInt(v('at-late'))||0;
+  DB.attendance.push({ date:v('at-date'), cls:v('at-class'), arm:v('at-arm'), roll, present, absent, late, remark:v('at-remark') });
+  clearInputs(['at-date','at-arm','at-roll','at-present','at-absent','at-late','at-remark']);
+  save(); renderAttendance();
+}
+function renderAttendance() {
+  const body = document.getElementById('attendBody');
+  if (!DB.attendance.length) { body.innerHTML = '<tr><td colspan="11"><div class="empty"><div class="empty-icon">🗓</div><p>No attendance records yet.</p></div></td></tr>'; return; }
+  body.innerHTML = DB.attendance.map((a,i) => {
+    const pct = a.roll > 0 ? Math.round(a.present/a.roll*100) : 0;
+    return `<tr>
+      <td>${i+1}</td><td>${a.date||'—'}</td><td><strong>${a.cls}</strong></td><td>${a.arm||'—'}</td>
+      <td>${a.roll}</td>
+      <td style="color:#10b981;font-weight:600">${a.present}</td>
+      <td style="color:#ef4444;font-weight:600">${a.absent}</td>
+      <td style="color:#f59e0b;font-weight:600">${a.late}</td>
+      <td><span class="badge ${pct>=75?'badge-green':pct>=50?'badge-gold':'badge-red'}">${pct}%</span></td>
+      <td>${a.remark||'—'}</td>
+      <td><button class="btn btn-danger" onclick="del(DB.attendance,${i},renderAttendance)">✕</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// ── DASHBOARD ──────────────────────────────────────────
+function updateDashboard() {
+  document.getElementById('dc-students').textContent = DB.students.length;
+  document.getElementById('dc-staff').textContent = DB.staff.filter(s=>s.status==='Active').length;
+  document.getElementById('dc-subjects').textContent = DB.curriculum.length;
+  document.getElementById('dc-results').textContent = DB.results.length;
+
+  const s = DB.school;
+  document.getElementById('glance-name').textContent = s.name || '—';
+  document.getElementById('glance-lga').textContent = s.lga || '—';
+  document.getElementById('glance-state').textContent = s.state || '—';
+  document.getElementById('glance-principal').textContent = s.principal || '—';
+  document.getElementById('glance-session').textContent = s.session || '—';
+  document.getElementById('glance-phone').textContent = s.phone || '—';
+
+  const enDiv = document.getElementById('enrollmentSummary');
+  if (DB.enrollment.length) {
+    const totalM = DB.enrollment.reduce((a,e)=>a+e.male,0);
+    const totalF = DB.enrollment.reduce((a,e)=>a+e.female,0);
+    enDiv.innerHTML = `
+      <div class="info-row"><span>Total Records</span><span>${DB.enrollment.length}</span></div>
+      <div class="info-row"><span>Total Male</span><span>${totalM}</span></div>
+      <div class="info-row"><span>Total Female</span><span>${totalF}</span></div>
+      <div class="info-row"><span>Grand Total</span><span><strong>${totalM+totalF}</strong></span></div>`;
+  } else {
+    enDiv.innerHTML = '<div class="empty"><div class="empty-icon">📋</div><p>No enrollment records yet.</p></div>';
+  }
+}
+
+// ── BACKUP & RESTORE ───────────────────────────────────
+function downloadBackup() {
+  const data = JSON.stringify(DB, null, 2);
+  const blob = new Blob([data], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const date = new Date().toISOString().slice(0,10);
+  a.href = url;
+  a.download = `GDASSGURI_Backup_${date}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  document.getElementById('backupStatus').textContent = '✅ Backup downloaded — ' + date;
+}
+
+function importBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const imported = JSON.parse(e.target.result);
+      if (!imported.school && !imported.students) {
+        alert('❌ Invalid backup file. Please select a valid GDASSGURI backup.');
+        return;
+      }
+      if (!confirm('⚠️ This will REPLACE all current data with the backup. Are you sure?')) return;
+      Object.assign(DB, imported);
+      save();
+      loadSchoolInfo();
+      renderEnrollment();
+      renderStudents();
+      renderStaff();
+      renderCurriculum();
+      renderResults();
+      renderAttendance();
+      updateDashboard();
+      document.getElementById('backupStatus').textContent = '✅ Backup restored successfully!';
+      alert('✅ Data restored successfully from backup!');
+    } catch(err) {
+      alert('❌ Could not read backup file. Make sure it is a valid JSON backup.');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// ── Utilities ──────────────────────────────────────────
+function v(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function clearInputs(ids) { ids.forEach(id => { const el = document.getElementById(id); if(el) el.value=''; }); }
+
+// ── Init ───────────────────────────────────────────────
+loadSchoolInfo();
+renderEnrollment();
+renderStudents();
+renderStaff();
+renderCurriculum();
+renderResults();
+renderAttendance();
+updateDashboard();
+
+// Set today's date on attendance date field
+document.getElementById('at-date').valueAsDate = new Date();
+</script>
+</body>
+</html>
